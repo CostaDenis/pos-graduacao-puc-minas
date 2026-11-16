@@ -1,4 +1,4 @@
-aa# Aula 4 - 05/10/2026
+# Aula 4 - 05/10/2026
 
 ## Tópico 1: Arquitetura de aplicações em Monorepos
 
