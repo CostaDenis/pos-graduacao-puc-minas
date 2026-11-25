@@ -106,6 +106,9 @@ O AWS Config registra o ESTADO DE CONFIGURAÇÃO dos recursos ao longo do tempo.
 
 - Config vs CloudTrail: o CloudTrail mostra quem fez a ação (log da API). O Config mostra o estado antes e depois(snapshots de configuração). São complementares;
 
+Pacotes de conformidade -> regras.
+A AWS já possui pacotes de confromidade, e também é possível criar seu própio template.
+
 ### GuardDuty - tem alguém me atacando?
 
 É o serviço de deteccção de ameaças da AWS. Usa ML, threat intelligence e análise comportamental. Ativa com um clique e não exige agentes.
@@ -114,9 +117,15 @@ O AWS Config registra o ESTADO DE CONFIGURAÇÃO dos recursos ao longo do tempo.
 
 - O que detecta: Criptomineração em EC2, chamadas de API vindas de IPs maliciosos, exfiltração de dados do S3, credenciais comprometidas e movimentação lateral;
 
-- Severidade: Os findings são classificados em Low, Medium e High. Integre com o EventBridge para alertar no Slack ou PagerDuty os findings High;
+- Severidade: Os findings(problema de segurança que ele encontra) são classificados em Low, Medium e High. Integre com o EventBridge para alertar no Slack ou PagerDuty os findings High;
+    - Ele faz um resumão de todos os pontos de alerta;
 
 - Custo-Benefício: 30 dias de teste gratuito. Depois, cobra pelo volumen de logs analisados, para a maioria das contas é um valor baixo;
+
+Importante: só avisa sobre perigos, mas ele em si por padrão não faz nada para proteger quando houver ataques.
+
+#### Por que não tem anti-virus na Cloud?
+Pois a arquitetura do antivirus para esse ambiente é bem mais complexa.
 
 ### Inspector - Software vulneráveis?
 
