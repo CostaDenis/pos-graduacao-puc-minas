@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/MonolitoModular.Host/MonolitoModular.Host.csproj" />
+  </Folder>
+  <Folder Name="/src/Modulos/" />
+  <Folder Name="/src/Modulos/Catalogo/">
+    <Project Path="src/Modulos/Catalogo/MonolitoModular.Catalogo.Contratos/MonolitoModular.Catalogo.Contratos.csproj" />
+    <Project Path="src/Modulos/Catalogo/MonolitoModular.Catalogo/MonolitoModular.Catalogo.csproj" />
+  </Folder>
+  <Folder Name="/src/Modulos/Pedidos/">
+    <Project Path="src/Modulos/Pedidos/MonolitoModular.Pedidos/MonolitoModular.Pedidos.csproj" />
+  </Folder>
+</Solution>

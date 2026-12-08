@@ -1,0 +1,14 @@
+<Project>
+
+  <!--
+    Vale para TODOS os projetos dentro de src/Plugins.
+    Depois de compilar, copia a DLL do plugin para a pasta "plugins" do núcleo.
+    O núcleo não referencia nenhum plugin: ele só procura DLLs nessa pasta ao iniciar.
+    Um plugin novo criado aqui dentro já ganha esse comportamento.
+  -->
+  <Target Name="CopiarParaPastaDePlugins" AfterTargets="Build">
+    <Copy SourceFiles="$(TargetPath)"
+          DestinationFolder="$(MSBuildThisFileDirectory)../Microkernel.Nucleo/bin/$(Configuration)/$(TargetFramework)/plugins" />
+  </Target>
+
+</Project>

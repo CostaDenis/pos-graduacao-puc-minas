@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Microkernel.Contratos/Microkernel.Contratos.csproj" />
+    <Project Path="src/Microkernel.Nucleo/Microkernel.Nucleo.csproj" />
+  </Folder>
+  <Folder Name="/src/Plugins/">
+    <Project Path="src/Plugins/Microkernel.Plugins.BlackFriday/Microkernel.Plugins.BlackFriday.csproj" />
+    <Project Path="src/Plugins/Microkernel.Plugins.Cupom/Microkernel.Plugins.Cupom.csproj" />
+    <Project Path="src/Plugins/Microkernel.Plugins.DescontoPorValor/Microkernel.Plugins.DescontoPorValor.csproj" />
+  </Folder>
+</Solution>

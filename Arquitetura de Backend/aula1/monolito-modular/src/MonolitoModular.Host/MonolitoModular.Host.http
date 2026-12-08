@@ -1,0 +1,25 @@
+@host = http://localhost:5183
+
+### Listar produtos do catálogo (já vem com Teclado e Mouse)
+GET {{host}}/catalogo/produtos
+
+### Cadastrar um produto
+POST {{host}}/catalogo/produtos
+Content-Type: application/json
+
+{ "nome": "Monitor", "preco": 900 }
+
+### Criar pedido (Pedidos consulta o Catálogo pela interface pública)
+POST {{host}}/pedidos
+Content-Type: application/json
+
+{ "produtoId": "11111111-1111-1111-1111-111111111111", "quantidade": 2 }
+
+### Criar pedido de produto que não existe (400)
+POST {{host}}/pedidos
+Content-Type: application/json
+
+{ "produtoId": "99999999-9999-9999-9999-999999999999", "quantidade": 1 }
+
+### Listar pedidos
+GET {{host}}/pedidos

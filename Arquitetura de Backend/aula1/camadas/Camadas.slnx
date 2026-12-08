@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Camadas.Aplicacao/Camadas.Aplicacao.csproj" />
+    <Project Path="src/Camadas.Apresentacao/Camadas.Apresentacao.csproj" />
+    <Project Path="src/Camadas.Dominio/Camadas.Dominio.csproj" />
+    <Project Path="src/Camadas.Infraestrutura/Camadas.Infraestrutura.csproj" />
+  </Folder>
+</Solution>

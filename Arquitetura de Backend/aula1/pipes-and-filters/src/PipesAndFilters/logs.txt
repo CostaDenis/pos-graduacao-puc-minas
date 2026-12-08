@@ -1,0 +1,9 @@
+2026-12-09 10:00:01 info Aplicação iniciada
+2026-12-09 10:00:05 debug Conectando ao banco de dados
+2026-12-09 10:01:12 warn Consulta lenta: 2300ms na tabela pedidos
+2026-12-09 10:02:30 error Falha ao enviar e-mail para joao.silva@email.com
+linha corrompida sem formato
+2026-12-09 10:03:44 info Pedido 123 criado
+2026-12-09 10:04:10 ERROR Timeout ao chamar API de pagamento
+2026-12-09 10:05:00 Warn Usuario maria@empresa.com.br errou a senha 3 vezes
+2026-12-09 10:06:15 info Aplicação finalizada

@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <ItemGroup>
+    <ProjectReference Include="..\Modulos\Catalogo\MonolitoModular.Catalogo\MonolitoModular.Catalogo.csproj" />
+    <ProjectReference Include="..\Modulos\Pedidos\MonolitoModular.Pedidos\MonolitoModular.Pedidos.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+</Project>
