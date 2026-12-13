@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chat WebSocket</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 40rem; margin: 2rem auto; padding: 0 1rem; }
+    #mensagens { border: 1px solid #bbb; height: 20rem; overflow-y: auto; padding: .5rem; margin: 1rem 0; }
+    #mensagens p { margin: .25rem 0; overflow-wrap: anywhere; }
+    .aviso { color: #666; font-style: italic; }
+    form { display: flex; gap: .5rem; }
+    #texto { flex: 1; min-width: 0; }
+    input, button { font: inherit; padding: .4rem .6rem; }
+  </style>
+</head>
+<body>
+  <h1>Chat WebSocket</h1>
+  <p>Você é <strong id="autor"></strong>. Status: <strong id="status" role="status"></strong></p>
+
+  <div id="mensagens" role="log" aria-label="Mensagens" tabindex="0"></div>
+
+  <form id="formulario">
+    <input id="texto" aria-label="Mensagem" placeholder="Digite uma mensagem" maxlength="500" autocomplete="off" autofocus>
+    <button id="enviar">Enviar</button>
+    <button id="queda" type="button">Simular queda (10 s)</button>
+  </form>
+
+  <script>
+    const $ = id => document.getElementById(id);
+    const autor = "Pessoa " + Math.floor(Math.random() * 1000);
+    $("autor").textContent = autor;
+
+    let socket;
+    let ultimoNumero = 0;  // última mensagem recebida, para pedir só o que faltou ao reconectar
+    let tentativas = 0;
+    let simulandoQueda = false;
+
+    function conectar() {
+      mostrarStatus("conectando...", false);
+      const parametros = new URLSearchParams({ autor, desde: ultimoNumero });
+      socket = new WebSocket(`ws://${location.host}/chat?${parametros}`);
+
+      socket.onopen = () => {
+        tentativas = 0;
+        mostrarStatus("conectado", true);
+      };
+
+      // O servidor envia quando quiser: não existe uma requisição para cada mensagem.
+      socket.onmessage = evento => {
+        const mensagem = JSON.parse(evento.data);
+
+        // Um salto na numeração indica mensagens perdidas (fila cheia ou fora do histórico).
+        const perdidas = mensagem.numero - ultimoNumero - 1;
+        if (ultimoNumero > 0 && perdidas > 0) escrever(`(${perdidas} mensagens perdidas)`, "aviso");
+
+        ultimoNumero = mensagem.numero;
+        escrever(`#${mensagem.numero} ${mensagem.autor}: ${mensagem.texto}`);
+      };
+
+      // O WebSocket NÃO reconecta sozinho: isso é trabalho do cliente.
+      // A espera dobra a cada falha (1s, 2s, 4s... até 30s), para não sobrecarregar um servidor que está voltando.
+      socket.onclose = () => {
+        const espera = simulandoQueda ? 10 : Math.min(2 ** tentativas++, 30);
+        simulandoQueda = false;
+        mostrarStatus(`desconectado, nova tentativa em ${espera}s`, false);
+        setTimeout(conectar, espera * 1000);
+      };
+    }
+
+    function mostrarStatus(texto, conectado) {
+      $("status").textContent = texto;
+      $("enviar").disabled = $("queda").disabled = !conectado;
+    }
+
+    function escrever(texto, classe = "") {
+      const linha = document.createElement("p");
+      linha.textContent = texto;  // textContent, e não innerHTML: o texto vem de outras pessoas
+      linha.className = classe;
+      $("mensagens").append(linha);
+      $("mensagens").scrollTop = $("mensagens").scrollHeight;
+    }
+
+    $("formulario").onsubmit = evento => {
+      evento.preventDefault();
+      const texto = $("texto").value.trim();
+      if (!texto || socket.readyState !== WebSocket.OPEN) return;
+      socket.send(texto);
+      $("texto").value = "";
+    };
+
+    $("queda").onclick = () => {
+      simulandoQueda = true;
+      socket.close();
+    };
+
+    conectar();
+  </script>
+</body>
+</html>

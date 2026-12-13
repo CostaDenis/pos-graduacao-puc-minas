@@ -1,0 +1,37 @@
+syntax = "proto3";
+
+// O CONTRATO. Servidor e cliente geram o código C# a partir deste mesmo arquivo.
+package livros.v1;
+
+option csharp_namespace = "LivrosGrpc.Contrato";
+
+// No REST pensamos em recursos (/livros). No gRPC pensamos em OPERAÇÕES.
+service Livros {
+  // Unária: uma requisição, uma resposta.
+  rpc ObterLivro (ObterLivroRequest) returns (Livro);
+  rpc CriarLivro (CriarLivroRequest) returns (Livro);
+
+  // Server streaming: uma requisição, várias respostas na mesma chamada.
+  rpc ListarLivros (ListarLivrosRequest) returns (stream Livro);
+}
+
+// O número de cada campo é o que identifica o campo na mensagem binária (o nome não é enviado).
+// Por isso, depois de publicado o contrato, não se muda nem se reaproveita um número.
+message Livro {
+  string id = 1;
+  string titulo = 2;
+  string autor = 3;
+  int32 ano = 4;
+}
+
+message ObterLivroRequest {
+  string id = 1;
+}
+
+message CriarLivroRequest {
+  string titulo = 1;
+  string autor = 2;
+  int32 ano = 3;
+}
+
+message ListarLivrosRequest {}

@@ -81,7 +81,7 @@ A virtualização permitiu exeutar várias máquinas virtuais no mesmo servidor 
 - Limitações / Evolução:
     - Infraestrutura deixa de depender do ciclo de compra de hardware;
 
-A AWS abriu seus serviços de Infraestrutura em 2008, com S3 e EC2. Assim mudou a fomra de adquirir poder computacional: em vez de comprar peças antecipadamente, começou-se a alugar recursos sob demanda.
+A AWS abriu seus serviços de Infraestrutura em 2006, com S3 e EC2. Assim mudou a fomra de adquirir poder computacional: em vez de comprar peças antecipadamente, começou-se a alugar recursos sob demanda.
 
 - Pay-as-you-Go: paga apenas pelo o que usa;
 
@@ -91,7 +91,7 @@ A AWS abriu seus serviços de Infraestrutura em 2008, com S3 e EC2. Assim mudou 
 
 - Provisionamento veloz: a mudança de poder computacional por sofware;
 
-### Multi-Cloud(2005-2018)
+### Multi-Cloud(2018-hoje)
 
 - Características principais:
     - Containers;
@@ -107,7 +107,7 @@ A AWS abriu seus serviços de Infraestrutura em 2008, com S3 e EC2. Assim mudou 
 
 ![Netflix](imgs/netflixjpg.jpg)
 
-- Migração foi feita entre 2008 e 2026;
+- Migração foi feita entre 2008 e 2016;
 
 - A arquitetura agora é mais distribuída, assim, em caso de falha reduz o impacto no produto ao todo;
 

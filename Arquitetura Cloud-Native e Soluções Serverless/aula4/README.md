@@ -33,7 +33,7 @@
 - É quase impossível uma empresa se manter no On-Premise;
 
 - Auto-Scaling X Lambda: Na real não tem nenhuma vantagem entre elas, e sim uma necessiadade:
-    - Por exemplo, microsserviços funciona perfeitamente com o Auto-Scaling. O Lambda cai mais para apps monolíticos;
+    - Por exemplo, microsserviços funciona perfeitamente com o Auto-Scaling. O Lambda cai mais para funções curtas, acionadas por eventos;
 
 - Escalonamento
     - Scale Up: melhora a configuração de uma instância;

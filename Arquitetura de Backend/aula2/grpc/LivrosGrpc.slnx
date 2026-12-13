@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/LivrosGrpc.Cliente/LivrosGrpc.Cliente.csproj" />
+    <Project Path="src/LivrosGrpc.Servidor/LivrosGrpc.Servidor.csproj" />
+  </Folder>
+</Solution>

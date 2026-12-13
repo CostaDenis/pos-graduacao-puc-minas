@@ -31,7 +31,7 @@ Framework ou Biblioteca? O Framework tendem a ser maiores e contribuem mais para
 
 ### <a href="https://angular.dev/">Angular</a>
 
-![Logo Angular](imgs/Angular.jpg)
+![Logo Angular](imgs/angular.jpg)
 
 - Observação: AngularJS(1.x) != Angular(2.x)
     O AngularJS foi descontinuado, e na versão 2 foi criado o Angular em si mesmo. Era impossível apenas atualizar a versão, era necessário criar um novo projeto caso fosse atualizar para o Angular.

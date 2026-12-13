@@ -1,0 +1,39 @@
+@host = http://localhost:5210
+@id = 11111111-1111-1111-1111-111111111111
+
+### Listar livros (já vem com o Clean Code)
+GET {{host}}/livros
+
+### Consultar um livro (repare no cabeçalho ETag da resposta)
+GET {{host}}/livros/{{id}}
+
+### Consultar de novo enviando a ETag (troque pelo valor recebido acima -> 304)
+GET {{host}}/livros/{{id}}
+If-None-Match: "159A54607931B198"
+
+### Criar livro (201 + cabeçalho Location)
+POST {{host}}/livros
+Content-Type: application/json
+
+{ "titulo": "Domain-Driven Design", "autor": "Eric Evans", "ano": 2003 }
+
+### Criar livro inválido (400)
+POST {{host}}/livros
+Content-Type: application/json
+
+{ "titulo": "", "autor": "Eric Evans", "ano": 2003 }
+
+### Atualizar ao todo
+PUT {{host}}/livros/{{id}}
+Content-Type: application/json
+
+{ "titulo": "Clean Architecture", "autor": "Robert C. Martin", "ano": 2017 }
+
+### Atualizar parcialmente (só o ano muda)
+PATCH {{host}}/livros/{{id}}
+Content-Type: application/json
+
+{ "ano": 2018 }
+
+### Excluir (204; se repetir, 404)
+DELETE {{host}}/livros/{{id}}

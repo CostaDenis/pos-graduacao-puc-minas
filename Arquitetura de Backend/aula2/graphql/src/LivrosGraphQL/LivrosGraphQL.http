@@ -1,0 +1,52 @@
+@url = http://localhost:5212/graphql
+
+### Só os títulos (no console: 1 busca no banco)
+POST {{url}}
+Content-Type: application/json
+
+{ "query": "{ livros { titulo } }" }
+
+### Livros com autor (no console: 2 buscas, e não 1 por livro)
+POST {{url}}
+Content-Type: application/json
+
+{ "query": "{ livros { titulo autor { nome } } }" }
+
+### Um livro, com variável
+POST {{url}}
+Content-Type: application/json
+
+{
+  "query": "query($id: Int!) { livro(id: $id) { titulo ano autor { nome pais } } }",
+  "variables": { "id": 1 }
+}
+
+### Dois livros na mesma requisição
+POST {{url}}
+Content-Type: application/json
+
+{ "query": "{ a: livro(id: 1) { titulo } b: livro(id: 3) { titulo } }" }
+
+### Criar livro (autores existentes: 1 e 2)
+POST {{url}}
+Content-Type: application/json
+
+{
+  "query": "mutation($input: CriarLivroInput!) { criarLivro(input: $input) { id titulo autor { nome } } }",
+  "variables": { "input": { "titulo": "The Clean Coder", "ano": 2011, "autorId": 1 } }
+}
+
+### Criar livro sem título (repare: HTTP 200, com o erro no campo "errors")
+POST {{url}}
+Content-Type: application/json
+
+{ "query": "mutation { criarLivro(input: { titulo: \"\", ano: 2011, autorId: 1 }) { id } }" }
+
+### Campo que não existe no schema (HTTP 400, a query nem executa)
+POST {{url}}
+Content-Type: application/json
+
+{ "query": "{ livros { preco } }" }
+
+### Ver o schema
+GET {{url}}?sdl

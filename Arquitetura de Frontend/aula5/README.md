@@ -56,7 +56,7 @@ Exemplo de arquitetura BFF:
 ### Formas de implementação
 
 - Funções Serverless(AWS Lambda, Azure Functions, GCP Functions etc)
-    - Função Serveless é a abstração de um servidor backend(Uma função por URL por exemplo). As funções são STATELESS;
+    - Função Serverless é a abstração de um servidor backend(Uma função por URL por exemplo). As funções são STATELESS;
 
 - Aplicações Node/C#/Python etc;
 

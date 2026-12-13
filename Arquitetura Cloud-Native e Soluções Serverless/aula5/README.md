@@ -2,7 +2,7 @@
 
 - ARN -> CPF do recurso. Todos os recursos tem um ARN própio;
 
-- Serveless: o que há por trás (de sustentação de serviço) não importa;
+- Serverless: o que há por trás (de sustentação de serviço) não importa;
 
 - Serverless: Blob, SaaS = OneDrive;
 
